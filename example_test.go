@@ -65,7 +65,7 @@ func Example() {
 	err := c.Validate()
 	fmt.Println(err)
 	// Output:
-	// Address: (State: must be in a valid format.); Email: must be a valid email address.
+	// Address: (State: must be in a valid format); Email: must be a valid email address
 }
 
 func Example_second() {
@@ -89,7 +89,7 @@ func Example_third() {
 	err := ozzo.Validate(addresses)
 	fmt.Println(err)
 	// Output:
-	// 0: (City: cannot be blank; Street: cannot be blank.); 2: (Street: cannot be blank; Zip: must be in a valid format.).
+	// 0: (City: cannot be blank; Street: cannot be blank); 2: (Street: cannot be blank; Zip: must be in a valid format)
 }
 
 func Example_four() {
@@ -108,7 +108,7 @@ func Example_four() {
 	}.Filter()
 	fmt.Println(err)
 	// Output:
-	// email: must be a valid email address; zip: cannot be blank.
+	// email: must be a valid email address; zip: cannot be blank
 }
 
 func Example_five() {
@@ -128,7 +128,7 @@ func Example_five() {
 	)
 	fmt.Println(err)
 	// Output:
-	// Level: cannot be blank; Name: cannot be blank.
+	// Level: cannot be blank; Name: cannot be blank
 }
 
 type contextKey int
@@ -188,5 +188,5 @@ func Example_seven() {
 	)
 	fmt.Println(err)
 	// Output:
-	// Address: (State: must be in a valid format; Street: the length must be between 5 and 50.); Email: must be a valid email address.
+	// Address: (State: must be in a valid format; Street: the length must be between 5 and 50); Email: must be a valid email address
 }

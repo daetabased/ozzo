@@ -7,8 +7,9 @@
 
 ## Fork changes
 
-- `ozzo.Each` passes the value into the validator without automatically dereferencing it.
+- Changed how `ozzo.Each` works. It now no longer automatically dereferences pointers, before passing the value into the validators.
 - Added `is.ULID`.
+- Removed trailing dot from error messages.
 
 ## Description
 
@@ -117,7 +118,7 @@ a := Address{
 err := a.Validate()
 fmt.Println(err)
 // Output:
-// Street: the length must be between 5 and 50; State: must be in a valid format.
+// Street: the length must be between 5 and 50; State: must be in a valid format
 ```
 
 Note that when calling `ozzo.ValidateStruct` to validate a struct, you should pass to the method a pointer 
@@ -168,7 +169,7 @@ err := ozzo.Validate(c,
 )
 fmt.Println(err)
 // Output:
-// Address: (State: must be in a valid format; Street: the length must be between 5 and 50.); Email: must be a valid email address.
+// Address: (State: must be in a valid format; Street: the length must be between 5 and 50); Email: must be a valid email address
 ```
 
 When the map validation is performed, the keys are validated in the order they are specified in `Map`. 
@@ -223,7 +224,7 @@ err := ozzo.Errors{
 }.Filter()
 fmt.Println(err)
 // Output:
-// email: must be a valid email address; zip: cannot be blank.
+// email: must be a valid email address; zip: cannot be blank
 ```
 
 In the above example, we build a `ozzo.Errors` by a list of names and the corresponding validation results. 
@@ -312,7 +313,7 @@ c := Customer{
 err := c.Validate()
 fmt.Println(err)
 // Output:
-// Address: (State: must be in a valid format.); Email: must be a valid email address.
+// Address: (State: must be in a valid format); Email: must be a valid email address
 ```
 
 Sometimes, you may want to skip the invocation of a type's `Validate` method. To do so, simply associate
@@ -334,7 +335,7 @@ addresses := []Address{
 err := ozzo.Validate(addresses)
 fmt.Println(err)
 // Output:
-// 0: (City: cannot be blank; Street: cannot be blank.); 2: (Street: cannot be blank; Zip: must be in a valid format.).
+// 0: (City: cannot be blank; Street: cannot be blank); 2: (Street: cannot be blank; Zip: must be in a valid format)
 ```
 
 When using `ozzo.ValidateStruct` to validate a struct, the above validation procedure also applies to those struct 
@@ -423,7 +424,7 @@ err := ozzo.ValidateStruct(&m,
 )
 fmt.Println(err)
 // Output:
-// Level: cannot be blank; Name: cannot be blank.
+// Level: cannot be blank; Name: cannot be blank
 ```
 
 In the above code, we use `&m.Name` to specify the validation of the `Name` field of the embedded struct `Employee`.
@@ -446,7 +447,7 @@ err := ozzo.ValidateStruct(&m,
 )
 fmt.Println(err)
 // Output:
-// Level: cannot be blank; Name: cannot be blank.
+// Level: cannot be blank; Name: cannot be blank
 ```
 
 

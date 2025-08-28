@@ -137,7 +137,6 @@ func (es Errors) Error() string {
 			_, _ = fmt.Fprintf(&s, "%v: %v", key, es[key].Error())
 		}
 	}
-	s.WriteString(".")
 	return s.String()
 }
 
