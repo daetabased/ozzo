@@ -42,7 +42,7 @@ func (c Customer) Validate() error {
 		// Name cannot be empty, and the length must be between 5 and 20.
 		ozzo.Field(&c.Name, ozzo.Required, ozzo.Length(5, 20)),
 		// Gender is optional, and should be either "Female" or "Male".
-		ozzo.Field(&c.Gender, ozzo.In("Female", "Male")),
+		ozzo.Field(&c.Gender, ozzo.InVariadic("Female", "Male")),
 		// Email cannot be empty and should be in a valid email format.
 		ozzo.Field(&c.Email, ozzo.Required, is.Email),
 		// Validate Address using its own validation rules

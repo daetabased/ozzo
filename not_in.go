@@ -7,10 +7,11 @@ package ozzo
 // ErrNotInInvalid is the error that returns when a value is in a list.
 var ErrNotInInvalid = NewError("validation_not_in_invalid", "must not be in list")
 
-// NotIn returns a validation rule that checks if a value is absent from the given list of values.
-// Note that the value being checked and the possible range of values must be of the same type.
+// NotInVariadic returns a validation rule that checks if a value is absent from the given list of values.
+// reflect.DeepEqual() will be used to determine if two values are equal.
+// For more details please refer to https://golang.org/pkg/reflect/#DeepEqual
 // An empty value is considered valid. Use the Required rule to make sure a value is not empty.
-func NotIn(values ...interface{}) NotInRule {
+func NotInVariadic(values ...interface{}) NotInRule {
 	return NotInRule{
 		elements: values,
 		err:      ErrNotInInvalid,

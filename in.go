@@ -11,11 +11,11 @@ import (
 // ErrInInvalid is the error that returns in case of an invalid value for "in" rule.
 var ErrInInvalid = NewError("validation_in_invalid", "must be a valid value")
 
-// In returns a validation rule that checks if a value can be found in the given list of values.
+// InVariadic returns a validation rule that checks if a value can be found in the given list of values.
 // reflect.DeepEqual() will be used to determine if two values are equal.
 // For more details please refer to https://golang.org/pkg/reflect/#DeepEqual
 // An empty value is considered valid. Use the Required rule to make sure a value is not empty.
-func In(values ...interface{}) InRule {
+func InVariadic(values ...interface{}) InRule {
 	return InRule{
 		elements: values,
 		err:      ErrInInvalid,

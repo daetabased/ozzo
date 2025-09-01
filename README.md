@@ -10,6 +10,8 @@
 - Changed how `ozzo.Each` works. It now no longer automatically dereferences pointers, before passing the value into the validators.
 - Added `is.ULID`.
 - Removed trailing dot from error messages.
+- `NotIn` now uses `reflect.DeepEqual` to determine if two values are equal. Just like `In` have done.
+- `In`, `NotIn` are renamed to `InVariadic`, `NotInVariadic`.
 
 ## Description
 
@@ -291,7 +293,7 @@ func (c Customer) Validate() error {
 		// Name cannot be empty, and the length must be between 5 and 20.
 		ozzo.Field(&c.Name, ozzo.Required, ozzo.Length(5, 20)),
 		// Gender is optional, and should be either "Female" or "Male".
-		ozzo.Field(&c.Gender, ozzo.In("Female", "Male")),
+		ozzo.Field(&c.Gender, ozzo.InVariadic("Female", "Male")),
 		// Email cannot be empty and should be in a valid email format.
 		ozzo.Field(&c.Email, ozzo.Required, is.Email),
 		// Validate Address using its own validation rules
@@ -620,8 +622,8 @@ When performing context-aware validation, if a rule does not implement `ozzo.Rul
 
 The following rules are provided in the `validation` package:
 
-* `In(...interface{})`: checks if a value can be found in the given list of values.
-* `NotIn(...interface{})`: checks if a value is NOT among the given list of values.
+* `InVariadic(...interface{})`: checks if a value can be found in the given list of values.
+* `NotInVariadic(...interface{})`: checks if a value is NOT among the given list of values.
 * `Length(min, max int)`: checks if the length of a value is within the specified range.
   This rule should only be used for validating strings, slices, maps, and arrays.
 * `RuneLength(min, max int)`: checks if the length of a string is within the specified range.

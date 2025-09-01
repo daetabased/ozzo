@@ -31,14 +31,14 @@ func TestIn(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		r := In(test.values...)
+		r := InVariadic(test.values...)
 		err := r.Validate(test.value)
 		assertError(t, test.err, err, test.tag)
 	}
 }
 
 func Test_InRule_Error(t *testing.T) {
-	r := In(1, 2, 3)
+	r := InVariadic(1, 2, 3)
 	val := 4
 	assert.Equal(t, "must be a valid value", r.Validate(&val).Error())
 	r = r.Error("123")
@@ -46,7 +46,7 @@ func Test_InRule_Error(t *testing.T) {
 }
 
 func TestInRule_ErrorObject(t *testing.T) {
-	r := In(1, 2, 3)
+	r := InVariadic(1, 2, 3)
 
 	err := NewError("code", "abc")
 	r = r.ErrorObject(err)
