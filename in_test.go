@@ -13,6 +13,34 @@ import (
 func TestIn(t *testing.T) {
 	var v = 1
 	var v2 *int
+	v3 := []interface{}{1, 2}
+
+	tests := []struct {
+		tag    string
+		values interface{}
+		value  interface{}
+		err    string
+	}{
+		{"t1", []interface{}{1, 2}, 3, "must be a valid value"},
+		{"t2", []interface{}{}, 3, "must be a valid value"},
+		{"t3", []interface{}{1, 2}, "1", "must be a valid value"},
+		{"t4", []interface{}{1, 2}, &v, ""},
+		{"t5", []interface{}{1, 2}, v2, ""},
+		{"t6", []interface{}{[]byte{1}, 1, 2}, []byte{1}, ""},
+		{"t7", &v3, 1, ""},
+		{"t8", map[string]interface{}{"key": 1}, 1, "type not supported: map[string]interface {}"},
+	}
+
+	for _, test := range tests {
+		r := In(test.values)
+		err := r.Validate(test.value)
+		assertError(t, test.err, err, test.tag)
+	}
+}
+
+func TestInVariadic(t *testing.T) {
+	var v = 1
+	var v2 *int
 	tests := []struct {
 		tag    string
 		values []interface{}

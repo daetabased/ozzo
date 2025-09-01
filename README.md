@@ -12,6 +12,7 @@
 - Removed trailing dot from error messages.
 - `NotIn` now uses `reflect.DeepEqual` to determine if two values are equal. Just like `In` have done.
 - `In`, `NotIn` are renamed to `InVariadic`, `NotInVariadic`.
+- `In`, `NotIn` are added. They expect to get a slice or an array.
 
 ## Description
 
@@ -622,8 +623,10 @@ When performing context-aware validation, if a rule does not implement `ozzo.Rul
 
 The following rules are provided in the `validation` package:
 
-* `InVariadic(...interface{})`: checks if a value can be found in the given list of values.
-* `NotInVariadic(...interface{})`: checks if a value is NOT among the given list of values.
+* `InVariadic(...interface{})`: checks if a value can be found in the given list of values. Values are passed in as variadic arguments.
+* `NotInVariadic(...interface{})`: checks if a value is NOT among the given list of values. Values are passed in as variadic arguments.
+* `In(interface{})`: checks if a value can be found in the given list of values. Values are passed in as a slice or an array.
+* `NotIn(interface{})`: checks if a value is NOT among the given list of values. Values are passed in as a slice or an array.
 * `Length(min, max int)`: checks if the length of a value is within the specified range.
   This rule should only be used for validating strings, slices, maps, and arrays.
 * `RuneLength(min, max int)`: checks if the length of a string is within the specified range.
