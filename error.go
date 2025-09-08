@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style
 // license that can be found in the LICENSE file.
 
-package validation
+package ozzo
 
 import (
 	"bytes"
@@ -137,7 +137,6 @@ func (es Errors) Error() string {
 			_, _ = fmt.Fprintf(&s, "%v: %v", key, es[key].Error())
 		}
 	}
-	s.WriteString(".")
 	return s.String()
 }
 

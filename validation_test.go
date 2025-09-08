@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style
 // license that can be found in the LICENSE file.
 
-package validation
+package ozzo
 
 import (
 	"context"
@@ -35,12 +35,12 @@ func TestValidate(t *testing.T) {
 		{"t4", []String123{}, "", ""},
 		{"t4.1", []StringValidateContext{}, "", ""},
 		{"t4.2", map[string]StringValidateContext{}, "", ""},
-		{"t5", slice, "0: error 123; 2: error 123.", "0: error 123; 2: error 123."},
-		{"t6", &slice, "0: error 123; 2: error 123.", "0: error 123; 2: error 123."},
-		{"t7", ctxSlice, "", "1: (A: error abc.)."},
-		{"t8", mp, "a: error 123; c: error 123.", "a: error 123; c: error 123."},
-		{"t8.1", mpCtx, "a: must be abc; b: must be abc.", "a: must be abc with context; b: must be abc with context."},
-		{"t9", &mp, "a: error 123; c: error 123.", "a: error 123; c: error 123."},
+		{"t5", slice, "0: error 123; 2: error 123", "0: error 123; 2: error 123"},
+		{"t6", &slice, "0: error 123; 2: error 123", "0: error 123; 2: error 123"},
+		{"t7", ctxSlice, "", "1: (A: error abc)"},
+		{"t8", mp, "a: error 123; c: error 123", "a: error 123; c: error 123"},
+		{"t8.1", mpCtx, "a: must be abc; b: must be abc", "a: must be abc with context; b: must be abc with context"},
+		{"t9", &mp, "a: error 123; c: error 123", "a: error 123; c: error 123"},
 		{"t10", map[string]String123{}, "", ""},
 		{"t11", ptr, "", ""},
 		{"t12", noCtx, "called validate", "called validate"},

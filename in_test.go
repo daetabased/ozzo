@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style
 // license that can be found in the LICENSE file.
 
-package validation
+package ozzo
 
 import (
 	"testing"
@@ -11,6 +11,34 @@ import (
 )
 
 func TestIn(t *testing.T) {
+	var v = 1
+	var v2 *int
+	v3 := []interface{}{1, 2}
+
+	tests := []struct {
+		tag    string
+		values interface{}
+		value  interface{}
+		err    string
+	}{
+		{"t1", []interface{}{1, 2}, 3, "must be a valid value"},
+		{"t2", []interface{}{}, 3, "must be a valid value"},
+		{"t3", []interface{}{1, 2}, "1", "must be a valid value"},
+		{"t4", []interface{}{1, 2}, &v, ""},
+		{"t5", []interface{}{1, 2}, v2, ""},
+		{"t6", []interface{}{[]byte{1}, 1, 2}, []byte{1}, ""},
+		{"t7", &v3, 1, ""},
+		{"t8", map[string]interface{}{"key": 1}, 1, "type not supported: map[string]interface {}"},
+	}
+
+	for _, test := range tests {
+		r := In(test.values)
+		err := r.Validate(test.value)
+		assertError(t, test.err, err, test.tag)
+	}
+}
+
+func TestInVariadic(t *testing.T) {
 	var v = 1
 	var v2 *int
 	tests := []struct {
@@ -31,14 +59,14 @@ func TestIn(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		r := In(test.values...)
+		r := InVariadic(test.values...)
 		err := r.Validate(test.value)
 		assertError(t, test.err, err, test.tag)
 	}
 }
 
 func Test_InRule_Error(t *testing.T) {
-	r := In(1, 2, 3)
+	r := InVariadic(1, 2, 3)
 	val := 4
 	assert.Equal(t, "must be a valid value", r.Validate(&val).Error())
 	r = r.Error("123")
@@ -46,7 +74,7 @@ func Test_InRule_Error(t *testing.T) {
 }
 
 func TestInRule_ErrorObject(t *testing.T) {
-	r := In(1, 2, 3)
+	r := InVariadic(1, 2, 3)
 
 	err := NewError("code", "abc")
 	r = r.ErrorObject(err)

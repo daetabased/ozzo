@@ -2,7 +2,7 @@
 // Use of this source code is governed by a MIT-style
 // license that can be found in the LICENSE file.
 
-package validation
+package ozzo
 
 import (
 	"errors"
@@ -24,12 +24,12 @@ func TestErrors_Error(t *testing.T) {
 		"C": errors.New("C1"),
 		"A": errors.New("A1"),
 	}
-	assert.Equal(t, "A: A1; B: B1; C: C1.", errs.Error())
+	assert.Equal(t, "A: A1; B: B1; C: C1", errs.Error())
 
 	errs = Errors{
 		"B": errors.New("B1"),
 	}
-	assert.Equal(t, "B: B1.", errs.Error())
+	assert.Equal(t, "B: B1", errs.Error())
 
 	errs = Errors{}
 	assert.Equal(t, "", errs.Error())
@@ -56,7 +56,7 @@ func TestErrors_Filter(t *testing.T) {
 	err := errs.Filter()
 	assert.Equal(t, 2, len(errs))
 	if assert.NotNil(t, err) {
-		assert.Equal(t, "A: A1; B: B1.", err.Error())
+		assert.Equal(t, "A: A1; B: B1", err.Error())
 	}
 
 	errs = Errors{}
